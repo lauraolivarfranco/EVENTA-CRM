@@ -70,10 +70,11 @@ export default async function ContactsPage() {
   );
 
   const enrichedReviews = activeReviews.map((review) => {
-    const candidate = allContacts.find(
-      (contact) =>
-        contact.contact_id === review.candidate_contact_id
-    );
+    const candidate =
+      allContacts.find(
+        (contact) =>
+          contact.contact_id === review.candidate_contact_id
+      ) ?? null;
 
     const sourceLink = sources.find(
       (source) =>
@@ -81,9 +82,10 @@ export default async function ContactsPage() {
         source.source_row_id === review.source_row_id
     );
 
-    const provisional = allContacts.find(
-      (contact) => contact.contact_id === sourceLink?.contact_id
-    );
+    const provisional =
+      allContacts.find(
+        (contact) => contact.contact_id === sourceLink?.contact_id
+      ) ?? null;
 
     return {
       ...review,
