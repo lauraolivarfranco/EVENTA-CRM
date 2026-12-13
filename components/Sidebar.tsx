@@ -11,6 +11,7 @@ const navigation = [
   { name: "Segments", href: "/segments", icon: "◈" },
   { name: "Campaigns", href: "/campaigns", icon: "✉" },
   { name: "Journeys", href: "/journeys", icon: "⟳" },
+  { name: "Data Quality", href: "/data-quality", icon: "◉" },
 ];
 
 export default function Sidebar() {
