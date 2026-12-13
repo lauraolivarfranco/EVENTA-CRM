@@ -2,6 +2,8 @@
 import { supabase } from "@/lib/supabase";
 import InteractionsClient from "./InteractionsClient";
 
+export const instant = false;
+
 export default async function InteractionsPage() {
   const { data: interactions, error } = await supabase
     .from("interactions")
