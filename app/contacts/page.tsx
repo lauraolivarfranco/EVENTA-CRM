@@ -29,11 +29,16 @@ export default async function ContactsPage() {
 
     supabase
       .from("contact_source_link")
-      .select("contact_id, source_name, source_row_id, match_method, match_status"),
+      .select(
+        "contact_id, source_name, source_row_id, match_method, match_status"
+      ),
 
     supabase
       .from("identity_review_queue")
-      .select("candidate_contact_id, review_status, review_reason"),
+      .select(
+        "review_id, source_name, source_row_id, candidate_contact_id, review_reason, review_status, created_at"
+      )
+      .order("created_at", { ascending: false }),
   ]);
 
   const error =
@@ -58,8 +63,39 @@ export default async function ContactsPage() {
   const consents = consentsResult.data ?? [];
   const sources = sourcesResult.data ?? [];
   const reviews = reviewsResult.data ?? [];
+  const allContacts = contactsResult.data ?? [];
 
-  const contacts = (contactsResult.data ?? []).map((contact) => {
+  const activeReviews = reviews.filter(
+    (review) => review.review_status === "pending"
+  );
+
+  const enrichedReviews = activeReviews.map((review) => {
+    const candidate = allContacts.find(
+      (contact) =>
+        contact.contact_id === review.candidate_contact_id
+    );
+
+    const sourceLink = sources.find(
+      (source) =>
+        source.source_name === review.source_name &&
+        source.source_row_id === review.source_row_id
+    );
+
+    const provisional = allContacts.find(
+      (contact) => contact.contact_id === sourceLink?.contact_id
+    );
+
+    return {
+      ...review,
+      candidate,
+      provisional,
+      provisional_contact_id: sourceLink?.contact_id ?? null,
+      match_method: sourceLink?.match_method ?? null,
+      match_status: sourceLink?.match_status ?? null,
+    };
+  });
+
+  const contacts = allContacts.map((contact) => {
     const contactInteractions = interactions.filter(
       (item) => item.contact_id === contact.contact_id
     );
@@ -80,9 +116,8 @@ export default async function ContactsPage() {
       (item) => item.contact_id === contact.contact_id
     );
 
-    const contactReviews = reviews.filter(
-      (item) => item.candidate_contact_id === contact.contact_id &&
-        item.review_status === "pending"
+    const contactReviews = activeReviews.filter(
+      (item) => item.candidate_contact_id === contact.contact_id
     );
 
     return {
@@ -94,5 +129,10 @@ export default async function ContactsPage() {
     };
   });
 
-  return <ContactsClient contacts={contacts} />;
+  return (
+    <ContactsClient
+      contacts={contacts}
+      reviews={enrichedReviews}
+    />
+  );
 }
