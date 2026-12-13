@@ -69,34 +69,7 @@ export default async function ContactsPage() {
     (review) => review.review_status === "pending"
   );
 
-  const enrichedReviews = activeReviews.map((review) => {
-    const candidate =
-      allContacts.find(
-        (contact) =>
-          contact.contact_id === review.candidate_contact_id
-      ) ?? null;
-
-    const sourceLink = sources.find(
-      (source) =>
-        source.source_name === review.source_name &&
-        source.source_row_id === review.source_row_id
-    );
-
-    const provisional =
-      allContacts.find(
-        (contact) => contact.contact_id === sourceLink?.contact_id
-      ) ?? null;
-
-    return {
-      ...review,
-      candidate,
-      provisional,
-      provisional_contact_id: sourceLink?.contact_id ?? null,
-      match_method: sourceLink?.match_method ?? null,
-      match_status: sourceLink?.match_status ?? null,
-    };
-  });
-
+  // Build complete contacts first
   const contacts = allContacts.map((contact) => {
     const contactInteractions = interactions.filter(
       (item) => item.contact_id === contact.contact_id
@@ -128,6 +101,35 @@ export default async function ContactsPage() {
       sourceCount: contactSources.length,
       latestEmailConsent: contactConsents[0]?.status ?? "no_record",
       needsReview: contactReviews.length > 0,
+    };
+  });
+
+  // Enrich identity reviews using the complete contacts
+  const enrichedReviews = activeReviews.map((review) => {
+    const candidate =
+      contacts.find(
+        (contact) =>
+          contact.contact_id === review.candidate_contact_id
+      ) ?? null;
+
+    const sourceLink = sources.find(
+      (source) =>
+        source.source_name === review.source_name &&
+        source.source_row_id === review.source_row_id
+    );
+
+    const provisional =
+      contacts.find(
+        (contact) => contact.contact_id === sourceLink?.contact_id
+      ) ?? null;
+
+    return {
+      ...review,
+      candidate,
+      provisional,
+      provisional_contact_id: sourceLink?.contact_id ?? null,
+      match_method: sourceLink?.match_method ?? null,
+      match_status: sourceLink?.match_status ?? null,
     };
   });
 
