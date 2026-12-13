@@ -1,36 +1,158 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EVENTA CRM
+### Smart Customer Relationship Management for Music Events
 
-## Getting Started
+**A data-driven CRM platform designed to centralise customer information, resolve identities, manage audiences and improve marketing decisions for the music events industry.**
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## About the Project
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+EVENTA is a CRM platform developed for a fictional music events company. Its purpose is to transform fragmented customer information into a centralised, structured and actionable database.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The platform integrates customer records from different sources, identifies duplicate identities, manages consent preferences and provides tools to organise marketing audiences and customer journeys.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project focuses on three main objectives:
 
-## Learn More
+- **Data Integration:** Consolidate customer information from multiple sources into one central database.
+- **Identity Resolution:** Detect and manage duplicate records through automated matching rules and manual review.
+- **Marketing Activation:** Create customer segments, manage campaigns and simulate automated customer journeys while respecting consent preferences.
 
-To learn more about Next.js, take a look at the following resources:
+## Key Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. Customer Management
+A centralised contact database providing an overview of customer profiles, lifecycle stages, contact details and interaction history.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Identity Resolution
+An identity matching system that detects whether records from different sources belong to the same person.
 
-## Deploy on Vercel
+The system implements five matching scenarios:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Matching Rule | Behaviour |
+|---|---|
+| Exact normalised email | Automatic match |
+| Exact phone without email | Automatic match |
+| Same phone, different email | Manual review |
+| Same full name | Manual review |
+| No matching information | Create a new contact |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Manual review decisions can be approved or rejected through the application in the contacts tab.
+
+### 3. Customer Segmentation
+Create and manage customer segments based on customer attributes and behavioural information, helping EVENTA identify relevant audiences for marketing activities.
+
+### 4. Campaign Management
+Organise marketing campaigns, associate them with customer segments and review their potential audiences and eligibility.
+
+### 5. Customer Journeys
+Simulate automated customer journeys using entry conditions, exclusions and treatment/control groups.
+
+### 6. Data Quality Dashboard
+Monitor the quality and reliability of the customer database through six key indicators:
+
+- Data completeness
+- Email validity
+- Duplicate-free rate
+- Identity resolution
+- Consent coverage
+- Data consistency
+
+### 7. Consent Management
+Store customer consent preferences and use them when determining eligibility for marketing communications.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework |
+| React | User interface |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling and responsive design |
+| Supabase | Database and backend services |
+| PostgreSQL | Relational database |
+| GitHub | Version control and repository |
+| Vercel | Application deployment |
+
+---
+
+## Database Architecture
+
+EVENTA uses a relational database in Supabase, organised around three original data sources and a centralised customer database.
+
+### Data Sources
+
+The application integrates three independent sources:
+
+- **Ticketing:** Customer information from ticket purchases.
+- **Website:** Information collected through website registrations.
+- **Registration:** Attendee information from event registrations.
+
+### Core Database Tables
+
+| Table | Description |
+|---|---|
+| `source_ticketing` | Original ticketing records |
+| `source_website` | Original website records |
+| `source_registration` | Original event registration records |
+| `contacts` | Centralised customer profiles |
+| `contact_source_link` | Links contacts to their original source records |
+| `identity_review_queue` | Records requiring manual identity verification |
+| `interactions` | Customer interactions and activities |
+| `consents` | Customer marketing permissions |
+| `segments` | Saved customer audiences |
+| `campaigns` | Marketing campaign information |
+| `journeys` | Automated journey configurations |
+| `journey_entries` | Customer participation in journeys |
+
+The original source records are preserved, while the centralised contact database provides a unified view of each customer.
+
+---
+
+## Identity Resolution Logic
+
+Identity resolution is one of the core components of EVENTA.
+
+When new records are imported, the system evaluates them against existing contacts using a sequence of matching rules.
+
+**Automatic matching** is applied when a unique exact email or phone match is found under the defined conditions.
+
+**Manual review** is required when the system identifies potentially related records but cannot safely confirm that they belong to the same person.
+
+If no matching information is found, a new contact is created.
+
+This approach helps reduce duplicate customer profiles while avoiding potentially incorrect automatic merges.
+
+---
+
+## Data Quality
+
+The Data Quality section provides an overview of the reliability of the database.
+
+It evaluates six dimensions:
+
+1. Completeness of customer information.
+2. Validity of email addresses.
+3. Duplicate customer records.
+4. Identity resolution coverage.
+5. Consent information coverage.
+6. Consistency of customer data.
+
+These indicators help identify data issues and assess the overall quality of the CRM database.
+
+---
+
+## Application Structure
+
+The application is organised into the following main sections:
+
+| Section | Purpose |
+|---|---|
+| Dashboard | Overview of CRM activity and key indicators |
+| Contacts | Customer database and identity management |
+| Interactions | Customer activity history |
+| Segments | Audience creation and management |
+| Campaigns | Marketing campaign planning |
+| Journeys | Automated journey simulation |
+| Data Quality | Database quality monitoring |
+
