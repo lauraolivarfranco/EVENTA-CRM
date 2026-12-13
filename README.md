@@ -156,3 +156,20 @@ The application is organised into the following main sections:
 | Journeys | Automated journey simulation |
 | Data Quality | Database quality monitoring |
 
+
+---
+
+## AI Log
+
+Artificial Intelligence tools, particularly ChatGPT, were used throughout the development of EVENTA as support tools for planning, technical implementation and problem-solving.
+
+AI assistance was used for:
+
+- **Project Planning:** Structuring the CRM architecture and translating the assignment requirements into functional components.
+- **Database Design:** Supporting the design of the PostgreSQL database, table relationships and identity resolution logic.
+- **SQL Development:** Drafting and reviewing SQL queries, database functions and matching rules.
+- **Application Development:** Assisting with the creation of Next.js pages, React components and TypeScript functionality.
+- **Debugging:** Identifying and resolving errors related to Supabase, Next.js, TypeScript and deployment.
+- **Documentation:** Supporting the preparation of the README and database documentation.
+
+I was responsible for defining the project requirements, executing SQL commands, integrating the code, testing the application, reviewing the results and making final implementation decisions.
